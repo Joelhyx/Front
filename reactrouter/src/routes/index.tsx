@@ -1,6 +1,8 @@
 import { useContext, useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
 import { UserContext } from '../context/UserContext'
+import { useStore } from '@tanstack/react-store'
+import { appStore } from '../store/appStore'
 
 export const Route = createFileRoute('/')({
   component: Index,
@@ -26,7 +28,10 @@ function ComponenteH3() {
 
 function Index() {
   const { nombre, setNombre } = useContext(UserContext)
+  const { theme } = useStore(appStore, (state) => ({ theme: state.theme }))
   const [texto, setTexto] = useState('')
+
+  const themeClasses = theme === 'dark' ? 'bg-gray-900 text-white min-h-screen p-4' : 'bg-white text-black min-h-screen p-4'
 
   const manejarEnvio = (e: React.FormEvent) => {
     e.preventDefault()
@@ -35,7 +40,7 @@ function Index() {
   }
 
   return (
-    <div>
+    <div className={themeClasses}>
       <h1 className="text-2xl font-bold mb-4">Inicio</h1>
 
       <form onSubmit={manejarEnvio} className="mb-4">

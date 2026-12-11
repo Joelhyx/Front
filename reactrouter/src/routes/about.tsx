@@ -1,6 +1,8 @@
 import { useContext, useState } from 'react'
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { UserContext } from '../context/UserContext'
+import { useStore } from '@tanstack/react-store'
+import { appStore } from '../store/appStore'
 
 export const Route = createFileRoute('/about')({
   component: About,
@@ -28,13 +30,16 @@ function ComponenteH2() {
 
 function About() {
   const { nombre } = useContext(UserContext)
+  const { theme } = useStore(appStore, (state) => ({ theme: state.theme }))
+
+  const themeClasses = theme === 'dark' ? 'bg-gray-900 text-white min-h-screen p-4' : 'bg-white text-black min-h-screen p-4'
 
   return (
-    <div>
+    <div className={themeClasses}>
       <h1 className="text-2xl font-bold mb-4">About</h1>
       <p className="mb-2">Esta es la página About.</p>
       {nombre ? (
-        <p className="text-lg text-green-600 mb-4">
+        <p className="text-lg text-green-400 mb-4">
           Usuario conectado: <b>{nombre}</b>
         </p>
       ) : (
@@ -43,7 +48,7 @@ function About() {
 
       <ComponenteH2 />
 
-      <Link to="/" className="text-blue-600 hover:underline">
+      <Link to="/" className="text-blue-400 hover:underline">
         ← Volver a Inicio
       </Link>
     </div>
